@@ -1,0 +1,95 @@
+<header class="site-header" id="top">
+	<a class="brand" href="#top" aria-label="Kapehanap home">kapehanap<span>.</span></a>
+	<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+		<span></span><span></span>
+	</button>
+	<nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+		<a href="#discover">Discover</a>
+		<a href="#about">Our story</a>
+		<a class="nav-cta" href="#discover">Find a café <span aria-hidden="true">↗</span></a>
+	</nav>
+</header>
+
+<script>
+	const header = document.querySelector('.site-header');
+	const menuToggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+	const navigation = header?.querySelector<HTMLElement>('.navigation');
+
+	function setMenuOpen(open: boolean) {
+		menuToggle?.setAttribute('aria-expanded', String(open));
+		menuToggle?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+		header?.classList.toggle('is-open', open);
+	}
+
+	menuToggle?.addEventListener('click', () => {
+		setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+	});
+
+	navigation?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => setMenuOpen(false));
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') setMenuOpen(false);
+	});
+</script>
+
+<style>
+	.site-header {
+		position: relative;
+		z-index: 5;
+		display: flex;
+		min-height: 82px;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+		padding: 0 max(8vw, calc((100vw - 1200px) / 2));
+		background: #fff;
+		color: #19332c;
+	}
+	.brand { color: #19332c; font-size: 1.45rem; font-weight: 760; letter-spacing: -.065em; text-decoration: none; }
+	.brand span { color: #789444; }
+	.navigation { display: flex; align-items: center; gap: clamp(24px, 4vw, 52px); }
+	.navigation a { color: #52625a; font-size: .87rem; font-weight: 600; text-decoration: none; transition: color 150ms ease; }
+	.navigation a:hover { color: #19332c; }
+	.navigation .nav-cta { display: inline-flex; min-height: 43px; align-items: center; gap: 13px; padding: 0 15px; border: 1px solid #d5ddcf; color: #19332c; }
+	.nav-cta span { color: #718b46; font-size: 1rem; }
+	.menu-toggle { display: none; }
+	@media (max-width: 700px) {
+		.site-header { min-height: 72px; padding: 0 7vw; }
+		.menu-toggle {
+			display: flex;
+			width: 44px;
+			height: 44px;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			border: 1px solid #d5ddcf;
+			border-radius: 0;
+			background: white;
+			color: #19332c;
+			cursor: pointer;
+		}
+		.menu-toggle span { width: 18px; height: 1.5px; background: currentColor; transition: transform 160ms ease; }
+		.is-open .menu-toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
+		.is-open .menu-toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+		.navigation {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			left: 0;
+			display: none;
+			align-items: stretch;
+			gap: 0;
+			padding: 5px 7vw 22px;
+			border-top: 1px solid #edf0e6;
+			background: white;
+			box-shadow: 0 16px 18px rgba(25, 51, 44, .08);
+		}
+		.is-open .navigation { display: flex; flex-direction: column; }
+		.navigation a { padding: 14px 2px; }
+		.navigation .nav-cta { justify-content: space-between; margin-top: 8px; padding: 0 13px; }
+	}
+	@media (prefers-reduced-motion: reduce) { .menu-toggle span, .navigation a { transition: none; } }
+</style>

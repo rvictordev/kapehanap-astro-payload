@@ -1,0 +1,21 @@
+{
+  "name": "kapehanap-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kapehanap Astro website and Payload CMS monorepo",
+  "scripts": {
+    "dev": "pnpm db:up && pnpm -r --parallel --stream --filter ./apps/cms --filter ./apps/web dev",
+    "dev:cms": "pnpm db:up && pnpm --dir apps/cms dev",
+    "dev:web": "pnpm --dir apps/web dev",
+    "build": "pnpm build:cms && pnpm build:web",
+    "build:cms": "pnpm --dir apps/cms build",
+    "build:web": "pnpm --dir apps/web build",
+    "lint": "pnpm lint:cms",
+    "lint:cms": "pnpm --dir apps/cms lint",
+    "db:up": "docker compose --env-file apps/cms/.env up -d --wait postgres",
+    "db:down": "docker compose --env-file apps/cms/.env down"
+  },
+  "engines": {
+    "node": ">=22.23.5"
+  }
+}

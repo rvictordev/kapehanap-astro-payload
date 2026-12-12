@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#f7f8f2" />
+		<meta name="description" content="Find your kind of coffee place with Kapehanap, a growing guide to neighborhood cafés and local favorites." />
+		<title>Kapehanap — Find your kind of coffee place</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<slot />
+	</body>
+</html>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(html) { margin: 0; scroll-behavior: smooth; scroll-padding-top: 20px; }
+	:global(body) { margin: 0; min-width: 320px; background: #fff; color: #19332c; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+	:global(::selection) { background: #dce9c0; color: #19332c; }
+	.skip-link { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 12px 16px; transform: translateY(-160%); background: #19332c; color: white; }
+	.skip-link:focus { transform: translateY(0); }
+	@media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>

@@ -1,0 +1,13 @@
+packages:
+  - apps/cms
+  - apps/web
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - astro@7.5.1

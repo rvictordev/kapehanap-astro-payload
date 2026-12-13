@@ -39,6 +39,7 @@ Do not introduce a serif display face or a second typographic voice for café co
 ## Components and layout
 
 - **Header:** centered floating panel, fixed 10 px from the top, maximum width 1080 px, 60 px tall, 12 px corner radius, soft border, translucent cream surface, and restrained shadow. Keep it fixed at all scroll positions. It contains only the burgundy `k.` mark and wordmark, a search field, and a square menu button.
+- **Hero:** use a 1980 px maximum-width, viewport-height landing banner. On desktop, the map fills the right 60% from the top to the bottom of the viewport. The left 40% holds the guide copy and popular mood filters, with only a rounded center tab protruding over the map edge. Use Open Now, Matcha, Study Friendly, Quiet Place, and Aesthetic as direct links to their matching filters on the live directory while V2 has only sample content. Keep the sample count explicit and mark V2 pin positions as illustrative until coordinates are verified. On phones, split the viewport vertically into an information half and a full-width map half; put a full-directory CTA in the map section.
 - **Search:** centered, 42 px tall, cream-tinted surface, soft border, search icon, and the prompt “Search cafés, streets, or areas.” Cap the field at 360 px on desktop, 320 px on tablet, 220 px on phones, and 170 px on narrow phones so the logo and menu retain room.
 - **Menu:** right-side cream drawer over a subdued backdrop. Include links to café results, the map, and listing corrections. Closing by the close button, backdrop, Escape, and navigation must work; keyboard focus stays within the open drawer.
 - **Primary action:** coral fill with deep burgundy text. Secondary controls use a white surface, soft border, and burgundy text. Controls have clear labels and touch-friendly hit areas.
@@ -51,7 +52,7 @@ Do not introduce a serif display face or a second typographic voice for café co
 ## Responsive behavior
 
 - At tablet widths, stack the heading and description, then keep the results and map side by side while space permits.
-- At phone widths (650 px and below), keep the logo, search, and menu together in the floating header row, stack the map above the result list, and let area controls wrap without horizontal scrolling.
+- At phone widths (650 px and below), keep the logo, search, and menu together in the floating header row, split the viewport-height hero into stacked information and map sections, and let area controls wrap without horizontal scrolling.
 - Preserve full café names, addresses, marker numbers, and directions actions on narrow screens.
 - Respect `prefers-reduced-motion`; transitions and smooth scrolling must not be required to understand or operate the page.
 

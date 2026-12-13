@@ -8,11 +8,51 @@ import Layout from '../layouts/Layout.astro';
   <Header />
   <main id="top">
     <section class="hero" aria-labelledby="pageTitle">
-      <div>
+      <div class="hero-content">
         <p class="eyebrow">Tagum City coffee guide</p>
         <h1 id="pageTitle">Next coffee stop mo, nandito na.</h1>
+        <p class="hero-copy">Browse Tagum coffee shops by mood, then scan the map preview to find your next stop.</p>
+
+        <nav class="hero-tags" aria-label="Popular coffee shop filters">
+          <span class="hero-tags-label">Browse by mood</span>
+          <div class="area-chip-list">
+            <a class="mood-chip" href="https://kapehanap.com/directory/?open_now=1">Open Now</a>
+            <a class="mood-chip" href="https://kapehanap.com/directory/?filter_amenity%5B0%5D=matcha">Matcha</a>
+            <a class="mood-chip" href="https://kapehanap.com/directory/?filter_amenity%5B0%5D=laptop-friendly">Study Friendly</a>
+            <a class="mood-chip" href="https://kapehanap.com/directory/?filter_amenity%5B0%5D=quiet-low-key-spot">Quiet Place</a>
+            <a class="mood-chip" href="https://kapehanap.com/directory/?filter_amenity%5B0%5D=aesthetic-photogenic-interior">Aesthetic</a>
+          </div>
+        </nav>
+
+        <div class="hero-details" aria-label="Directory preview details">
+          <div class="hero-detail"><strong>03</strong><span>sample cafés</span></div>
+          <div class="hero-detail"><strong>03</strong><span>Tagum areas</span></div>
+          <div class="hero-detail"><strong>Map preview</strong><span>pin locations need checking</span></div>
+        </div>
       </div>
-      <p class="hero-copy">Find a café by <strong>neighborhood, street, or name.</strong> Clear addresses help you know where you’re headed before you go.</p>
+
+      <section class="map-card hero-map" id="map" aria-label="Map preview of café locations">
+        <svg class="map-art" viewBox="0 0 760 530" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative street map of Tagum City">
+          <rect width="760" height="530" fill="#ECE8E6"></rect>
+          <path class="map-water" d="M0 355c104-57 152-9 242-56s139-15 217-72 153-23 301-73v449H0Z"></path>
+          <path class="map-green" d="M0 0h125v127L0 202zm520 0h240v112l-105 16-53-63z"></path>
+          <path class="map-block" d="M128 84h114v68H128zM290 62h87v84h-87zM424 83h105v67H424zM576 149h120v72H576zM76 269h130v83H76zM264 277h125v76H264zM470 265h134v77H470zM122 411h125v61H122zM331 400h134v74H331zM536 400h128v65H536z"></path>
+          <path class="map-road" d="M-20 223 780 168M145-30l81 560M380-30l-22 560M597-30l73 560M-20 391l800-78M37 104l700 354"></path>
+          <path class="map-road-edge" d="M-20 213 780 158M-20 233 780 178M135-30l81 560M155-30l81 560M370-30l-22 560M390-30l-22 560M587-30l73 560M607-30l73 560M-20 381l800-78M-20 401l800-78"></path>
+          <text class="map-label-text" x="300" y="190">TAGUM CITY</text><text class="map-label-text" x="76" y="455">APOKON</text><text class="map-label-text" x="520" y="130">MAGUGPO</text>
+        </svg>
+        <div class="map-banner"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-4.5 6-10a6 6 0 1 0-12 0c0 5.5 6 10 6 10Z"></path><circle cx="10" cy="8" r="2"></circle></svg> CAFÉS IN TAGUM</div>
+        <span class="map-sample-label">3 sample listings</span>
+        <button class="map-pin is-selected" style="--pin-x:39%;--pin-y:42%" data-pin="1" type="button" aria-label="Select Caffé Ricardo"><span>01</span></button>
+        <button class="map-pin" style="--pin-x:68%;--pin-y:53%" data-pin="2" type="button" aria-label="Select Paayo Cafe"><span>02</span></button>
+        <button class="map-pin" style="--pin-x:54%;--pin-y:72%" data-pin="3" type="button" aria-label="Select 22.27 Korean Cafe"><span>03</span></button>
+        <aside class="map-popup" id="mapPopup" aria-live="polite"><span class="popup-index">CAFÉ 01</span><strong>Caffé Ricardo</strong><p>New Crossing Timog, Capitol Road, Tagum City</p><a id="popupDirections" href="https://www.google.com/maps/search/?api=1&amp;query=Caff%C3%A9+Ricardo%2C+New+Crossing+Timog%2C+Capitol+Road%2C+Tagum+City" target="_blank" rel="noreferrer">Open directions</a></aside>
+        <p class="map-note">Illustrative map · pin locations need verification</p>
+        <div class="map-cta">
+          <span>Ready to explore more cafés?</span>
+          <a href="https://kapehanap.com/directory/">Explore the full directory <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        </div>
+      </section>
     </section>
 
     <section class="discovery" id="cafes" aria-label="Find cafés">
@@ -71,24 +111,6 @@ import Layout from '../layouts/Layout.astro';
             <div class="empty-state" id="emptyState" hidden><strong>No cafés match that search yet.</strong>Try another café name, street, or area.</div>
           </div>
         </section>
-
-        <section class="map-card" id="map" aria-label="Map preview of café locations">
-          <svg class="map-art" viewBox="0 0 760 530" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative street map of Tagum City">
-            <rect width="760" height="530" fill="#ECE8E6"></rect>
-            <path class="map-water" d="M0 355c104-57 152-9 242-56s139-15 217-72 153-23 301-73v449H0Z"></path>
-            <path class="map-green" d="M0 0h125v127L0 202zm520 0h240v112l-105 16-53-63z"></path>
-            <path class="map-block" d="M128 84h114v68H128zM290 62h87v84h-87zM424 83h105v67H424zM576 149h120v72H576zM76 269h130v83H76zM264 277h125v76H264zM470 265h134v77H470zM122 411h125v61H122zM331 400h134v74H331zM536 400h128v65H536z"></path>
-            <path class="map-road" d="M-20 223 780 168M145-30l81 560M380-30l-22 560M597-30l73 560M-20 391l800-78M37 104l700 354"></path>
-            <path class="map-road-edge" d="M-20 213 780 158M-20 233 780 178M135-30l81 560M155-30l81 560M370-30l-22 560M390-30l-22 560M587-30l73 560M607-30l73 560M-20 381l800-78M-20 401l800-78"></path>
-            <text class="map-label-text" x="300" y="190">TAGUM CITY</text><text class="map-label-text" x="76" y="455">APOKON</text><text class="map-label-text" x="520" y="130">MAGUGPO</text>
-          </svg>
-          <div class="map-banner"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-4.5 6-10a6 6 0 1 0-12 0c0 5.5 6 10 6 10Z"></path><circle cx="10" cy="8" r="2"></circle></svg> CAFÉS IN TAGUM</div>
-          <button class="map-pin is-selected" style="left:39%;top:42%" data-pin="1" type="button" aria-label="Select Caffé Ricardo"><span>01</span></button>
-          <button class="map-pin" style="left:68%;top:53%" data-pin="2" type="button" aria-label="Select Paayo Cafe"><span>02</span></button>
-          <button class="map-pin" style="left:54%;top:72%" data-pin="3" type="button" aria-label="Select 22.27 Korean Cafe"><span>03</span></button>
-          <aside class="map-popup" id="mapPopup" aria-live="polite"><span class="popup-index">CAFÉ 01</span><strong>Caffé Ricardo</strong><p>New Crossing Timog, Capitol Road, Tagum City</p><a id="popupDirections" href="https://www.google.com/maps/search/?api=1&amp;query=Caff%C3%A9+Ricardo%2C+New+Crossing+Timog%2C+Capitol+Road%2C+Tagum+City" target="_blank" rel="noreferrer">Open directions</a></aside>
-          <p class="map-note">Illustrative map. Pin positions need location verification before launch.</p>
-        </section>
       </div>
       <div class="correction-strip" id="corrections"><span>Know a better address or notice a change?</span><a href="mailto:hello@kapehanap.com?subject=Kapehanap%20listing%20correction">Suggest a listing correction</a></div>
     </section>
@@ -137,12 +159,12 @@ import Layout from '../layouts/Layout.astro';
       align-items: center;
       gap: 22px;
       transform: translateX(-50%);
-      background: rgba(248, 247, 245, .9);
-      border: 1px solid rgba(232, 225, 225, .9);
-      border-radius: 12px;
-      box-shadow: 0 8px 26px rgba(45, 25, 31, .10);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      backdrop-filter: blur(18px) saturate(145%);
+      background: rgba(255, 253, 252, .68);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 16px;
+      box-shadow: 0 10px 32px rgba(45, 25, 31, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      backdrop-filter: blur(24px) saturate(175%);
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; justify-self: start; text-decoration: none; color: var(--burgundy); }
     .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid var(--burgundy); border-radius: 50%; font: 700 16px/1 Georgia, serif; letter-spacing: -.08em; }
@@ -171,12 +193,22 @@ import Layout from '../layouts/Layout.astro';
     .drawer-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
     body.drawer-open { overflow: hidden; }
     main { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 40px; align-items: end; padding: 56px 12px 32px; }
+    .hero { position: relative; left: 50%; width: min(1980px, calc(100vw - 64px)); height: 100svh; margin: -90px 0 34px; transform: translateX(-50%); background: var(--cream); }
+    .hero-content { position: absolute; z-index: 5; inset: 0 auto 0 0; width: 40%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(30px, 4vw, 78px) clamp(92px, 7vw, 138px) clamp(30px, 4vw, 78px) clamp(30px, 4vw, 78px); background: var(--cream); }
+    .hero-content::after { content: ""; position: absolute; top: 0; right: -12px; width: 12px; height: 100%; box-shadow: inset 8px 0 8px -8px rgba(0, 0, 0, 0.25); pointer-events: none; }
     .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: var(--coral-hover); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--coral); }
-    h1 { max-width: 660px; margin: 0; color: var(--ink); font-size: clamp(36px, 5.3vw, 64px); line-height: .99; letter-spacing: -.065em; font-weight: 690; }
-    .hero-copy { max-width: 400px; margin: 0 0 4px auto; color: #51484A; font-size: 15px; line-height: 1.65; }
-    .hero-copy strong { color: var(--ink); font-weight: 650; }
+    h1 { max-width: 540px; margin: 0; color: var(--ink); font-size: clamp(42px, 4.8vw, 60px); line-height: .99; letter-spacing: -.045em; font-weight: 690; }
+    .hero-copy { max-width: 420px; margin: 16px 0 0; color: #51484A; font-size: 14px; line-height: 1.6; }
+    .hero-tags { margin-top: 24px; }
+    .hero-tags-label { display: block; margin-bottom: 10px; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .area-chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mood-chip { min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--cream); color: var(--burgundy); font-size: 11px; font-weight: 650; text-decoration: none; transition: border-color .16s ease, background .16s ease, color .16s ease; }
+    .mood-chip:hover { border-color: var(--burgundy); background: #FCF8F7; color: var(--burgundy-deep); }
+    .hero-details { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .hero-detail { display: flex; flex-direction: column; gap: 5px; }
+    .hero-detail strong { color: var(--burgundy); font-size: 19px; line-height: 1.15; letter-spacing: -.025em; }
+    .hero-detail span { color: var(--muted); font-size: 10px; line-height: 1.4; }
     .discovery { padding: 0 12px; }
     .discovery-top { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 0 14px; border-bottom: 1px solid var(--border); }
     .location-select { height: 40px; max-width: 230px; display: flex; align-items: center; gap: 9px; padding: 0 12px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; color: var(--ink); }
@@ -188,13 +220,13 @@ import Layout from '../layouts/Layout.astro';
     .nearby-button:hover { background: var(--coral-hover); transform: translateY(-1px); }
     .nearby-button svg { width: 15px; height: 15px; stroke: currentColor; }
     .result-count { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .content-grid { display: grid; grid-template-columns: minmax(390px, .86fr) minmax(0, 1.14fr); gap: 16px; padding: 18px 0 0; }
-    .results-card, .map-card { min-width: 0; height: 530px; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--white); }
+    .content-grid { padding: 18px 0 0; }
+    .results-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--white); }
     .results-heading { height: 54px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
     .results-heading h2 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 720; letter-spacing: -.015em; }
     .sort-label { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
     .sort-label svg { width: 13px; height: 13px; stroke: currentColor; }
-    .result-list { height: calc(100% - 54px); overflow: auto; scrollbar-width: thin; scrollbar-color: #D7CBCD transparent; }
+    .result-list { overflow: visible; }
     .cafe-row { position: relative; min-height: 143px; display: grid; grid-template-columns: 36px minmax(0,1fr) 72px; gap: 12px; padding: 19px 17px 17px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .16s ease; }
     .cafe-row:hover, .cafe-row.is-selected { background: #FCF8F7; }
     .cafe-row.is-selected::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--coral); content: ""; }
@@ -204,7 +236,8 @@ import Layout from '../layouts/Layout.astro';
     .cafe-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 9px; color: #82777A; font-size: 10px; }
     .source-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
     .directions-link { justify-self: end; align-self: start; padding-top: 3px; color: var(--burgundy); font-size: 10px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
-    .map-card { position: relative; background: var(--map); }
+    .map-card { position: relative; min-width: 0; min-height: 450px; overflow: hidden; background: var(--map); }
+    .hero-map { position: absolute; inset: 0 0 0 40%; z-index: 1; height: 100%; min-height: 0; border: 1px solid var(--border); }
     .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-water { fill: #DDE7E4; }
     .map-green { fill: #E2E6D9; }
@@ -214,15 +247,17 @@ import Layout from '../layouts/Layout.astro';
     .map-label-text { fill: #6F6466; font: 11px ui-sans-serif, system-ui, sans-serif; letter-spacing: 1.2px; }
     .map-banner { position: absolute; z-index: 2; top: 15px; left: 15px; display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid rgba(232,225,225,.9); border-radius: 7px; background: rgba(255,255,255,.94); color: var(--burgundy); font-size: 9px; font-weight: 760; letter-spacing: .09em; }
     .map-banner svg { width: 14px; height: 14px; stroke: currentColor; }
-    .map-pin { position: absolute; z-index: 3; width: 35px; height: 35px; display: grid; place-items: center; border: 2px solid var(--white); border-radius: 50% 50% 50% 3px; background: var(--coral); box-shadow: 0 3px 8px rgba(66,19,35,.2); color: var(--burgundy-deep); font-size: 10px; font-weight: 800; transform: translate(-50%,-50%) rotate(-45deg); cursor: pointer; transition: transform .15s ease, background .15s ease; }
+    .map-sample-label { position: absolute; z-index: 2; top: 15px; right: 15px; padding: 9px 11px; border: 1px solid rgba(232,225,225,.9); border-radius: 7px; background: rgba(255,255,255,.94); color: var(--burgundy); font-size: 10px; font-weight: 650; }
+    .map-pin { position: absolute; z-index: 3; left: var(--pin-x); top: var(--pin-y); width: 35px; height: 35px; display: grid; place-items: center; border: 2px solid var(--white); border-radius: 50% 50% 50% 3px; background: var(--coral); box-shadow: 0 3px 8px rgba(66,19,35,.2); color: var(--burgundy-deep); font-size: 10px; font-weight: 800; transform: translate(-50%,-50%) rotate(-45deg); cursor: pointer; transition: transform .15s ease, background .15s ease; }
     .map-pin span { transform: rotate(45deg); }
     .map-pin.is-selected { z-index: 4; background: var(--burgundy); color: var(--white); transform: translate(-50%,-50%) rotate(-45deg) scale(1.12); }
-    .map-note { position: absolute; z-index: 2; right: 12px; bottom: 12px; max-width: 265px; padding: 8px 10px; border: 1px solid rgba(232,225,225,.85); border-radius: 6px; background: rgba(255,255,255,.92); color: #645B5D; font-size: 9px; line-height: 1.4; }
-    .map-popup { position: absolute; z-index: 5; left: 15px; bottom: 15px; width: min(275px, calc(100% - 30px)); padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); box-shadow: 0 8px 24px rgba(45,25,31,.09); }
+    .map-note { position: absolute; z-index: 2; left: 50%; bottom: 12px; max-width: 265px; padding: 8px 10px; transform: translateX(-50%); border: 1px solid rgba(232,225,225,.85); border-radius: 6px; background: rgba(255,255,255,.92); color: #645B5D; font-size: 9px; line-height: 1.4; white-space: nowrap; }
+    .map-popup { position: absolute; z-index: 5; right: 15px; bottom: 15px; width: min(275px, calc(100% - 30px)); padding: 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); box-shadow: 0 8px 24px rgba(45,25,31,.09); }
     .map-popup .popup-index { display: block; margin-bottom: 6px; color: var(--coral-hover); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
     .map-popup strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
     .map-popup p { margin: 0; color: #51484A; font-size: 10px; line-height: 1.45; }
     .map-popup a { display: inline-flex; margin-top: 10px; color: var(--burgundy); font-size: 10px; font-weight: 720; text-underline-offset: 3px; }
+    .map-cta { display: none; }
     .correction-strip { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 15px 0 0; padding: 0 2px; color: var(--muted); font-size: 10px; }
     .correction-strip a { color: var(--burgundy); font-weight: 680; text-underline-offset: 3px; }
     .empty-state { padding: 32px 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
@@ -232,9 +267,8 @@ import Layout from '../layouts/Layout.astro';
     @media (max-width: 900px) {
       .site-header, main { width: calc(100% - 36px); }
       .site-header { padding-inline: 14px; grid-template-columns: minmax(0,1fr) minmax(220px,320px) minmax(0,1fr); gap: 12px; }
-      .hero { grid-template-columns: 1fr; gap: 16px; padding: 42px 8px 25px; }
-      .hero-copy { margin: 0; }
-      .content-grid { grid-template-columns: minmax(320px,.95fr) minmax(0,1.05fr); }
+      .hero { width: calc(100vw - 36px); }
+      .hero-content { padding-right: 88px; padding-left: 30px; }
       .cafe-row { grid-template-columns: 27px minmax(0,1fr); }
       .directions-link { grid-column: 2; justify-self: start; }
       .cafe-row { min-height: 165px; }
@@ -245,17 +279,36 @@ import Layout from '../layouts/Layout.astro';
       .brand { gap: 8px; }
       .brand-mark { width: 28px; height: 28px; }
       .brand-name { font-size: 15px; }
-      .hero { padding: 42px 2px 25px; }
-      h1 { font-size: clamp(38px, 10vw, 52px); }
-      .hero-copy { font-size: 14px; }
+      .hero { display: flex; flex-direction: column; width: 100vw; height: 100svh; min-height: 660px; margin-top: -90px; margin-bottom: 28px; overflow: hidden; }
+      .hero-content { position: relative; inset: auto; z-index: 5; flex: 0 0 50%; width: 100%; height: 50%; justify-content: center; padding: 78px 20px 14px; background: var(--cream); box-shadow: none; }
+      .eyebrow { display: none; }
+      h1 { font-size: clamp(30px, 8vw, 42px); }
+      .hero-copy { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+      .hero-tags { margin-top: 11px; }
+      .hero-tags-label { margin-bottom: 6px; font-size: 10px; }
+      .area-chip-list { gap: 6px; }
+      .mood-chip { min-height: 30px; padding-inline: 9px; font-size: 10px; }
+      .hero-details { margin-top: 10px; padding-top: 9px; gap: 6px; }
+      .hero-detail { gap: 3px; }
+      .hero-detail strong { font-size: 14px; }
+      .hero-detail span { font-size: 8px; }
+      .hero-map { position: relative; inset: auto; flex: 0 0 50%; width: 100%; height: 50%; min-height: 0; border: 0; border-radius: 0; }
+      .map-note { top: 54px; right: 12px; bottom: auto; left: 12px; max-width: none; padding: 6px 8px; transform: none; text-align: center; white-space: normal; }
+      .map-popup { top: 91px; right: 12px; bottom: auto; left: auto; width: min(205px, calc(100% - 24px)); padding: 10px; }
+      .hero-map:not(.has-map-selection) .map-popup { display: none; }
+      .map-pin[data-pin="1"] { top: 28% !important; }
+      .map-pin[data-pin="2"] { top: 43% !important; }
+      .map-pin[data-pin="3"] { top: 59% !important; }
+      .map-cta { position: absolute; z-index: 5; right: 12px; bottom: 14px; left: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgba(232,225,225,.92); border-radius: 8px; background: rgba(255,255,255,.96); box-shadow: 0 4px 14px rgba(45,25,31,.1); }
+      .map-cta > span { color: var(--muted); font-size: 10px; line-height: 1.35; }
+      .map-cta a { min-height: 38px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; padding: 0 10px; border-radius: 6px; background: var(--coral); color: var(--burgundy-deep); font-size: 10px; font-weight: 720; text-decoration: none; }
+      .map-cta svg { width: 14px; height: 14px; stroke: currentColor; }
       .discovery { padding: 0 2px; }
       .discovery-top { flex-wrap: wrap; gap: 7px; padding-top: 8px; }
       .location-select { flex: 1 1 170px; max-width: none; }
       .nearby-button { padding-inline: 8px; }
       .result-count { width: 100%; margin: 1px 0 0; }
-      .content-grid { grid-template-columns: 1fr; gap: 12px; padding-top: 12px; }
-      .results-card { height: 430px; }
-      .map-card { height: 360px; grid-row: 1; }
+      .content-grid { padding-top: 12px; }
       .cafe-row { min-height: 128px; grid-template-columns: 30px minmax(0,1fr) 65px; gap: 9px; padding: 16px 13px; }
       .directions-link { grid-column: auto; justify-self: end; font-size: 9px; }
       .cafe-copy h3 { font-size: 15px; }
@@ -267,6 +320,10 @@ import Layout from '../layouts/Layout.astro';
       .header-search { max-width: 170px; justify-self: center; gap: 7px; padding-inline: 9px; }
       .header-search input { font-size: 12px; }
       .menu-button { width: 40px; height: 40px; }
+      .hero-content { padding-inline: 16px; }
+    }
+    @media (max-width: 650px) and (max-height: 760px) {
+      .hero-details { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 </style>
@@ -312,6 +369,7 @@ import Layout from '../layouts/Layout.astro';
       const row = rows.find((item) => item.dataset.id === id);
       if (!row || row.hidden) return;
       activeId = id;
+      document.querySelector('.hero-map').classList.add('has-map-selection');
       rows.forEach((item) => item.classList.toggle('is-selected', item === row));
       pins.forEach((pin) => {
         const selected = pin.dataset.pin === id;

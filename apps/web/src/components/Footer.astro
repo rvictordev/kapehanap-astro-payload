@@ -1,0 +1,146 @@
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-main">
+    <div class="footer-brand-block">
+      <a class="footer-brand" href="#top" aria-label="Kapehanap home">
+        <span class="footer-brand-mark" aria-hidden="true">k.</span>
+        <span>kapehanap<span class="footer-period">.</span></span>
+      </a>
+      <p>A local coffee guide for Tagum City.<br />Find a neighborhood café for your next stop.</p>
+    </div>
+
+    <nav class="footer-group" aria-label="Explore Kapehanap">
+      <h2>Explore</h2>
+      <a href="#cafes">Explore directory</a>
+      <a href="#map">Open the map</a>
+      <a href="#corrections">Suggest a correction</a>
+    </nav>
+
+    <div class="footer-owner">
+      <h2>Own a coffee shop?</h2>
+      <p>Help more coffee lovers discover your shop in Tagum.</p>
+      <a class="footer-listing-link" href="https://kapehanap.com/list-your-shop/">List your shop <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copyright">© 2026 Kapehanap. All rights reserved.</span>
+    <nav class="footer-legal" aria-label="Policies and contact">
+      <a href="https://kapehanap.com/privacy-policy/">Privacy Policy</a>
+      <a href="https://kapehanap.com/terms-of-use/">Terms of Use</a>
+      <a href="https://kapehanap.com/contact/">Contact Us</a>
+      <a href="https://kapehanap.com/data-sources/">Data Sources &amp; Corrections</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    width: min(1280px, calc(100% - 64px));
+    margin: 72px auto 0;
+    padding: 36px 12px 22px;
+    color: var(--ink);
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.5fr) minmax(160px, .75fr) minmax(220px, 1fr);
+    gap: clamp(28px, 6vw, 88px);
+    padding: 0 12px 35px;
+  }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--burgundy);
+    font-size: 20px;
+    font-weight: 760;
+    letter-spacing: -.045em;
+    text-decoration: none;
+  }
+  .footer-brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font: 700 17px/1 Georgia, serif;
+    letter-spacing: -.08em;
+  }
+  .footer-period { color: var(--coral-hover); }
+  .footer-brand-block p,
+  .footer-owner p {
+    max-width: 300px;
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .footer-group,
+  .footer-owner { display: flex; flex-direction: column; align-items: flex-start; }
+  .footer-group h2,
+  .footer-owner h2 {
+    margin: 4px 0 13px;
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 740;
+    letter-spacing: .015em;
+  }
+  .footer-group a {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+    font-size: 13px;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: color .16s ease, text-decoration-color .16s ease;
+  }
+  .footer-group a:hover,
+  .footer-legal a:hover { color: var(--burgundy); text-decoration-color: currentColor; }
+  .footer-owner p { margin: -2px 0 12px; }
+  .footer-listing-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color .16s ease, background .16s ease;
+  }
+  .footer-listing-link:hover { border-color: var(--burgundy); background: #FCF8F7; }
+  .footer-listing-link svg { width: 14px; height: 14px; color: var(--coral-hover); }
+  .footer-bottom {
+    min-height: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px 28px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .footer-copyright { white-space: nowrap; }
+  .footer-legal { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; }
+  .footer-legal a { min-height: 32px; display: inline-flex; align-items: center; color: var(--muted); text-decoration-color: transparent; text-underline-offset: 4px; transition: color .16s ease, text-decoration-color .16s ease; }
+  @media (max-width: 760px) {
+    .site-footer { width: calc(100% - 36px); margin-top: 52px; padding-inline: 4px; }
+    .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 24px; padding-inline: 8px; }
+    .footer-brand-block { grid-column: 1 / -1; }
+    .footer-owner { max-width: 280px; }
+    .footer-bottom { align-items: flex-start; flex-direction: column; padding: 14px 8px 4px; gap: 5px; }
+    .footer-legal { justify-content: flex-start; gap: 4px 18px; }
+  }
+  @media (max-width: 420px) {
+    .site-footer { width: calc(100% - 28px); }
+    .footer-main { grid-template-columns: 1fr; gap: 25px; padding-bottom: 28px; }
+    .footer-brand-block { grid-column: auto; }
+    .footer-group { gap: 0; }
+    .footer-legal { gap: 2px 15px; }
+  }
+</style>

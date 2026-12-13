@@ -3,25 +3,58 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#F8F7F5" />
+		<meta
+			name="description"
+			content="Find your next coffee stop in Tagum City. Search cafés by name, street, or neighborhood, and check the address before you go."
+		/>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#f7f8f2" />
-		<meta name="description" content="Find your kind of coffee place with Kapehanap, a growing guide to neighborhood cafés and local favorites." />
-		<title>Kapehanap — Find your kind of coffee place</title>
+		<title>Kapehanap — Find your next coffee stop</title>
 	</head>
 	<body>
-		<a class="skip-link" href="#main-content">Skip to content</a>
+		<a class="skip-link" href="#top">Skip to café discovery</a>
 		<slot />
 	</body>
 </html>
 
-<style>
-	:global(*) { box-sizing: border-box; }
-	:global(html) { margin: 0; scroll-behavior: smooth; scroll-padding-top: 20px; }
-	:global(body) { margin: 0; min-width: 320px; background: #fff; color: #19332c; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
-	:global(::selection) { background: #dce9c0; color: #19332c; }
-	.skip-link { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 12px 16px; transform: translateY(-160%); background: #19332c; color: white; }
+<style is:global>
+	:root {
+		--cream: #F8F7F5;
+		--white: #FFFFFF;
+		--burgundy: #68263B;
+		--burgundy-deep: #421323;
+		--coral: #EA634F;
+		--coral-hover: #D94F3D;
+		--ink: #211D1F;
+		--muted: #71686A;
+		--border: #E8E1E1;
+		--map: #ECE8E6;
+		font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		color: var(--ink);
+		background: var(--cream);
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+	*, *::before, *::after { box-sizing: border-box; }
+	html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+	body { min-width: 320px; margin: 0; padding-top: 90px; background: var(--cream); }
+	button, input, select { font: inherit; }
+	a { color: inherit; }
+	:focus-visible { outline: 3px solid rgba(234, 99, 79, .72); outline-offset: 3px; }
+	.skip-link {
+		position: fixed;
+		z-index: 100;
+		top: 10px;
+		left: 10px;
+		padding: 10px 14px;
+		transform: translateY(-160%);
+		border-radius: 6px;
+		background: var(--burgundy-deep);
+		color: var(--white);
+	}
 	.skip-link:focus { transform: translateY(0); }
-	@media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>

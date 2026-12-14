@@ -112,7 +112,28 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </section>
       </div>
-      <div class="correction-strip" id="corrections"><span>Know a better address or notice a change?</span><a href="mailto:hello@kapehanap.com?subject=Kapehanap%20listing%20correction">Suggest a listing correction</a></div>
+    </section>
+
+    <section class="visit-guide" aria-labelledby="visitGuideTitle">
+      <div class="visit-guide-intro">
+        <h2 id="visitGuideTitle">Know before you go.</h2>
+        <p>Use the details in each listing to plan your stop. This preview includes addresses and directions; hours and amenities still need confirmation.</p>
+        <a class="visit-guide-link" id="corrections" href="mailto:hello@kapehanap.com?subject=Kapehanap%20listing%20correction">Suggest a correction <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </div>
+      <dl class="visit-details">
+        <div class="visit-detail">
+          <dt>Address &amp; directions</dt>
+          <dd><span class="visit-status is-available">Available on each sample listing</span></dd>
+        </div>
+        <div class="visit-detail">
+          <dt>Opening hours</dt>
+          <dd><span class="visit-status">Not confirmed in this preview</span></dd>
+        </div>
+        <div class="visit-detail">
+          <dt>Amenities</dt>
+          <dd><span class="visit-status">Not listed in this preview</span><p>Wi-Fi, power outlets, and parking appear when a café listing includes those details.</p></dd>
+        </div>
+      </dl>
     </section>
   </main>
 
@@ -212,8 +233,9 @@ import Layout from '../layouts/Layout.astro';
     .filter-sort input:checked + span { border-color: var(--burgundy); background: #F6EDEF; color: var(--burgundy-deep); font-weight: 700; }
     .filter-sort input:focus-visible + span, .filter-options input:focus-visible + span, .featured-filter input:focus-visible + span { outline: 3px solid rgba(234,99,79,.65); outline-offset: 2px; }
     .filter-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-    .filter-options label, .featured-filter { position: relative; display: flex; align-items: flex-start; gap: 8px; color: #51484A; font-size: 12px; line-height: 1.4; cursor: pointer; }
-    .filter-options span::before, .featured-filter span::before { content: ""; width: 16px; height: 16px; flex: 0 0 16px; display: inline-grid; place-items: center; margin: 0 7px -4px 0; border: 1px solid #B9ACAF; border-radius: 4px; background: var(--white); }
+    .filter-options label, .featured-filter { position: relative; display: flex; align-items: center; gap: 8px; color: #51484A; font-size: 12px; line-height: 1.4; cursor: pointer; }
+    .filter-options label span, .featured-filter span { display: flex; align-items: center; }
+    .filter-options span::before, .featured-filter span::before { content: ""; width: 16px; height: 16px; flex: 0 0 16px; display: inline-grid; place-items: center; margin: 0 7px 0 0; border: 1px solid #B9ACAF; border-radius: 4px; background: var(--white); }
     .filter-options input:checked + span::before, .featured-filter input:checked + span::before { border-color: var(--burgundy); background: var(--burgundy); box-shadow: inset 0 0 0 3px var(--white); }
     .filter-more { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding-bottom: 15px; }
     .filter-more summary { margin: 16px 26px 0; color: var(--burgundy); font-size: 12px; font-weight: 700; text-underline-offset: 3px; cursor: pointer; }
@@ -290,8 +312,19 @@ import Layout from '../layouts/Layout.astro';
     .map-popup p { margin: 0; color: #51484A; font-size: 10px; line-height: 1.45; }
     .map-popup a { display: inline-flex; margin-top: 10px; color: var(--burgundy); font-size: 10px; font-weight: 720; text-underline-offset: 3px; }
     .map-cta { display: none; }
-    .correction-strip { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 15px 0 0; padding: 0 2px; color: var(--muted); font-size: 10px; }
-    .correction-strip a { color: var(--burgundy); font-weight: 680; text-underline-offset: 3px; }
+    .visit-guide { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(28px,6vw,88px); margin: 86px 0 104px; padding: clamp(26px,4.2vw,52px); border: 1px solid #E4D8DA; border-radius: 14px; background: #F2ECEB; }
+    .visit-guide-intro h2 { max-width: 380px; margin: 0; color: var(--ink); font-size: clamp(27px,3.2vw,38px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; }
+    .visit-guide-intro > p { max-width: 430px; margin: 14px 0 0; color: #51484A; font-size: 13px; line-height: 1.65; }
+    .visit-guide-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--burgundy); font-size: 12px; font-weight: 700; text-underline-offset: 4px; }
+    .visit-guide-link svg { width: 16px; height: 16px; transition: transform .18s ease; }
+    .visit-guide-link:hover svg { transform: translateX(3px); }
+    .visit-details { margin: 0; border-top: 1px solid #D9CBCE; }
+    .visit-detail { display: grid; grid-template-columns: minmax(128px,.68fr) minmax(0,1fr); gap: 18px; align-items: start; padding: 17px 0; border-bottom: 1px solid #D9CBCE; }
+    .visit-detail dt { padding-top: 5px; color: #51484A; font-size: 12px; font-weight: 720; }
+    .visit-detail dd { min-width: 0; margin: 0; }
+    .visit-status { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 9px; border: 1px solid #E3DADC; border-radius: 999px; background: rgba(255,255,255,.7); color: #51484A; font-size: 10px; font-weight: 650; line-height: 1.35; }
+    .visit-status.is-available { border-color: #D8C2C8; background: #F8F1F2; color: var(--burgundy); }
+    .visit-detail dd p { max-width: 340px; margin: 7px 0 0; color: #62585A; font-size: 11px; line-height: 1.5; }
     .empty-state { padding: 32px 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .empty-state strong { display: block; margin-bottom: 5px; color: var(--burgundy); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -345,7 +378,9 @@ import Layout from '../layouts/Layout.astro';
       .directions-link { grid-column: auto; justify-self: end; font-size: 9px; }
       .cafe-copy h3 { font-size: 15px; }
       .cafe-address { font-size: 10.5px; }
-      .correction-strip { align-items: flex-start; line-height: 1.5; }
+      .visit-guide { grid-template-columns: 1fr; gap: 26px; margin: 58px 0 72px; padding: 24px; }
+      .visit-guide-intro h2 { font-size: clamp(28px,7vw,36px); }
+      .visit-detail { grid-template-columns: minmax(110px,.68fr) minmax(0,1fr); gap: 12px; }
     }
     @media (max-width: 420px) {
       .site-header { width: calc(100% - 20px); grid-template-columns: max-content minmax(72px,1fr) 40px; gap: 7px; padding-inline: 8px; }
@@ -358,6 +393,9 @@ import Layout from '../layouts/Layout.astro';
       .featured-filter { padding-inline: 20px; }
       .filter-actions { padding-inline: 20px; }
       .hero-content { padding-inline: 16px; }
+      .visit-guide { padding: 20px; }
+      .visit-detail { grid-template-columns: 1fr; gap: 7px; }
+      .visit-detail dt { padding: 0; }
     }
     @media (max-width: 650px) and (max-height: 760px) {
       .hero-details { display: none; }

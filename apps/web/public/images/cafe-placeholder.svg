@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" fill="#EFE8E4"/>
+  <path d="M0 315c86-46 140-12 211-47 84-41 126-18 200-60 69-39 128-24 229-59v271H0Z" fill="#DDE7E4"/>
+  <path d="M0 0h103v94L0 148zm456 0h184v87l-79 13-41-50z" fill="#E2E6D9"/>
+  <path d="M90 203h112v67H90zm169-74h96v70h-96zm168 95h111v65H427zM246 333h112v58H246z" fill="#DED9D7"/>
+  <path d="m-20 176 680-57M115-30l67 470M356-30l-18 470M535-30l61 470M-20 294l680-67" stroke="#FFFEFC" stroke-width="18"/>
+  <path d="m-20 167 680-57M-20 185l680-57M105-30l67 470M125-30l67 470M346-30l-18 470M366-30l-18 470M525-30l61 470M545-30l61 470M-20 285l680-67M-20 303l680-67" stroke="#CEC5C5" stroke-width="1"/>
+  <g transform="translate(273 145)">
+    <path d="M24 56h74l-7 57H32l-8-57Z" fill="#FFFDFC" stroke="#68263B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M98 67h10a18 18 0 0 1 0 36H95" stroke="#68263B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M40 42c-8-9 6-14-1-24m31 24c-8-9 6-14-1-24" stroke="#EA634F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M9 130h108" stroke="#68263B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="61" cy="82" r="10" fill="#EA634F"/>
+    <path d="M61 72v20M51 82h20" stroke="#FFFDFC" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#6F6466" font-family="system-ui,sans-serif" font-size="15" font-weight="650" letter-spacing="2"><text x="38" y="50">KAPEHANAP</text><text x="486" y="383" text-anchor="end">TAGUM CITY</text></g>
+</svg>

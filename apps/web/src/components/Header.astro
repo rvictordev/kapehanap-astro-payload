@@ -1,13 +1,15 @@
 <header class="site-header" id="siteHeader">
     <a class="brand" href="#top" aria-label="Kapehanap home">
-      <span class="brand-mark" aria-hidden="true">k.</span>
-      <span class="brand-name">kapehanap</span>
+      <span class="brand-name">kapehanap<span class="brand-period">.</span></span>
     </a>
-    <label class="header-search">
-      <span class="sr-only">Search cafés or addresses</span>
+    <div class="header-search">
+      <label class="sr-only" for="searchInput">Search cafés or addresses</label>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
       <input id="searchInput" type="search" placeholder="Search cafés, streets, or areas" autocomplete="off">
-    </label>
+      <button class="filter-button" id="filterButton" type="button" aria-label="Open filters" aria-expanded="false" aria-controls="filterPanel">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4" /></svg>
+      </button>
+    </div>
     <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"></path></svg>
     </button>
@@ -17,5 +19,32 @@
       <div class="drawer-top"><div><p class="drawer-kicker">Kapehanap</p><h2 id="drawerTitle">Where to next?</h2></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
       <nav class="drawer-links" aria-label="Main menu"><a href="#cafes">Find a café</a><a href="#map">Explore the map</a><a href="#corrections">Suggest a correction</a></nav>
       <div class="drawer-note"><strong>A clearer way to find your next cup.</strong><p>Browse cafés around Tagum with addresses and location details kept in focus.</p></div>
+    </aside>
+  </div>
+  <div class="drawer-backdrop" id="filterBackdrop" aria-hidden="true">
+    <aside class="site-drawer filter-drawer" id="filterPanel" role="dialog" aria-modal="true" aria-labelledby="filterTitle" tabindex="-1">
+      <form class="filter-form" action="https://kapehanap.com/directory/" method="get">
+        <div class="drawer-top"><div><p class="drawer-kicker">Find your kind of coffee stop</p><h2 id="filterTitle">Filters</h2></div><button class="drawer-close" id="filterClose" type="button" aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+        <button class="filter-clear" type="reset">Clear all</button>
+        <label class="filter-search"><span>Search</span><input name="search" type="search" placeholder="Search coffee shops, locations, or vibes"></label>
+        <fieldset class="filter-section"><legend>Sort by</legend><div class="filter-sort"><label><input type="radio" name="sort" value="default" checked><span>Recommended</span></label><label><input type="radio" name="sort" value="newest"><span>Newest</span></label><label><input type="radio" name="sort" value="alpha"><span>A–Z</span></label></div></fieldset>
+        <fieldset class="filter-section quick-filter-section"><legend>Quick Filters</legend><div class="filter-options">
+          <label><input type="checkbox" name="open_now" value="1"><span>Open Now</span></label>
+          <label><input type="checkbox" name="filter_amenity[]" value="free-wifi"><span>Free WiFi</span></label><label><input type="checkbox" name="filter_amenity[]" value="air-conditioned"><span>Air Conditioned</span></label><label><input type="checkbox" name="filter_amenity[]" value="parking-available"><span>Parking Available</span></label><label><input type="checkbox" name="filter_amenity[]" value="pet-friendly"><span>Pet Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="laptop-friendly"><span>Laptop Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="outdoor-seating"><span>Outdoor Seating</span></label><label><input type="checkbox" name="filter_amenity[]" value="specialty-coffee"><span>Specialty Coffee</span></label><label><input type="checkbox" name="filter_amenity[]" value="matcha"><span>Matcha</span></label>
+        </div></fieldset>
+        <details class="filter-more"><summary>Show more filters</summary>
+          <fieldset class="filter-section"><legend>Category</legend><div class="filter-options">
+            <label><input type="checkbox" name="filter_category[]" value="bakery-cafe"><span>Bakery Café</span></label><label><input type="checkbox" name="filter_category[]" value="cafe-restaurant"><span>Café &amp; Restaurant</span></label><label><input type="checkbox" name="filter_category[]" value="coffee-shop"><span>Coffee Shop</span></label><label><input type="checkbox" name="filter_category[]" value="hotel-cafe"><span>Hotel Café</span></label><label><input type="checkbox" name="filter_category[]" value="scenic-cafe"><span>Scenic Café</span></label><label><input type="checkbox" name="filter_category[]" value="study-work-cafe"><span>Study &amp; Work Café</span></label>
+          </div></fieldset>
+          <fieldset class="filter-section"><legend>Work &amp; Study</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="free-wifi"><span>Free WiFi</span></label><label><input type="checkbox" name="filter_amenity[]" value="laptop-friendly"><span>Laptop Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="power-outlets"><span>Power Outlets</span></label></div></fieldset>
+          <fieldset class="filter-section"><legend>Comfort</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="air-conditioned"><span>Air Conditioned</span></label><label><input type="checkbox" name="filter_amenity[]" value="indoor-seating"><span>Indoor Seating</span></label><label><input type="checkbox" name="filter_amenity[]" value="outdoor-seating"><span>Outdoor Seating</span></label></div></fieldset>
+          <fieldset class="filter-section"><legend>Accessibility</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="parking-available"><span>Parking Available</span></label></div></fieldset>
+          <fieldset class="filter-section"><legend>Atmosphere</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="aesthetic-photogenic-interior"><span>Aesthetic / Photogenic Interior</span></label><label><input type="checkbox" name="filter_amenity[]" value="board-games"><span>Board Games</span></label><label><input type="checkbox" name="filter_amenity[]" value="family-friendly"><span>Family Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="friendly-staff"><span>Friendly Staff</span></label><label><input type="checkbox" name="filter_amenity[]" value="good-for-groups"><span>Good for Groups</span></label><label><input type="checkbox" name="filter_amenity[]" value="open-24-hours"><span>Open 24 Hours</span></label><label><input type="checkbox" name="filter_amenity[]" value="pet-friendly"><span>Pet Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="quiet-low-key-spot"><span>Quiet / Low-Key Spot</span></label></div></fieldset>
+          <fieldset class="filter-section"><legend>Food &amp; Drinks</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="breakfast-available"><span>Breakfast Available</span></label><label><input type="checkbox" name="filter_amenity[]" value="budget-friendly"><span>Budget-Friendly</span></label><label><input type="checkbox" name="filter_amenity[]" value="desserts-pastries"><span>Desserts &amp; Pastries</span></label><label><input type="checkbox" name="filter_amenity[]" value="matcha"><span>Matcha</span></label><label><input type="checkbox" name="filter_amenity[]" value="specialty-coffee"><span>Specialty Coffee</span></label></div></fieldset>
+          <fieldset class="filter-section"><legend>Payments</legend><div class="filter-options"><label><input type="checkbox" name="filter_amenity[]" value="gcash-accepted"><span>GCash Accepted</span></label></div></fieldset>
+        </details>
+        <label class="featured-filter"><input type="checkbox" name="featured" value="1"><span>Featured shops only</span></label>
+        <div class="filter-actions"><button type="submit">Apply filters</button></div>
+      </form>
     </aside>
   </div>

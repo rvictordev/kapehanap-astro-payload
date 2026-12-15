@@ -1,7 +1,11 @@
+---
+const isHomePage = Astro.url.pathname === '/';
+const homeHref = (hash: string) => isHomePage ? hash : `/${hash}`;
+---
 <footer class="site-footer" id="siteFooter">
   <div class="footer-main">
     <div class="footer-brand-block">
-      <a class="footer-brand" href="#top" aria-label="Kapehanap home">
+      <a class="footer-brand" href={homeHref('#top')} aria-label="Kapehanap home">
         <span>kapehanap<span class="brand-period">.</span></span>
       </a>
       <p>A local coffee guide for Tagum City.<br />Find a neighborhood café for your next stop.</p>
@@ -9,9 +13,9 @@
 
     <nav class="footer-group" aria-label="Explore Kapehanap">
       <h2>Explore</h2>
-      <a href="#cafes">Explore directory</a>
-      <a href="#map">Open the map</a>
-      <a href="#corrections">Suggest a correction</a>
+      <a href={homeHref('#cafes')}>Explore directory</a>
+      <a href={homeHref('#map')}>Open the map</a>
+      <a href={homeHref('#corrections')}>Suggest a correction</a>
     </nav>
 
     <div class="footer-owner">
@@ -34,7 +38,7 @@
 
 <style>
   .site-footer {
-    width: min(1280px, calc(100% - 64px));
+    width: var(--site-container-width);
     margin: 72px auto 0;
     padding: 36px 12px 22px;
     color: var(--ink);
@@ -127,7 +131,7 @@
   .footer-legal { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; }
   .footer-legal a { min-height: 32px; display: inline-flex; align-items: center; color: var(--muted); text-decoration-color: transparent; text-underline-offset: 4px; transition: color .16s ease, text-decoration-color .16s ease; }
   @media (max-width: 760px) {
-    .site-footer { width: calc(100% - 36px); margin-top: 52px; padding-inline: 4px; }
+    .site-footer { margin-top: 52px; padding-inline: 4px; }
     .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 24px; padding-inline: 8px; }
     .footer-brand-block { grid-column: 1 / -1; }
     .footer-owner { max-width: 280px; }
@@ -135,7 +139,6 @@
     .footer-legal { justify-content: flex-start; gap: 4px 18px; }
   }
   @media (max-width: 420px) {
-    .site-footer { width: calc(100% - 28px); }
     .footer-main { grid-template-columns: 1fr; gap: 25px; padding-bottom: 28px; }
     .footer-brand-block { grid-column: auto; }
     .footer-group { gap: 0; }

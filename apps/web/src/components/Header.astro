@@ -1,5 +1,9 @@
+---
+const isHomePage = Astro.url.pathname === '/';
+const homeHref = (hash: string) => isHomePage ? hash : `/${hash}`;
+---
 <header class="site-header" id="siteHeader">
-    <a class="brand" href="#top" aria-label="Kapehanap home">
+    <a class="brand" href={homeHref('#top')} aria-label="Kapehanap home">
       <span class="brand-name">kapehanap<span class="brand-period">.</span></span>
     </a>
     <div class="header-search">
@@ -17,10 +21,70 @@
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
     <aside class="site-drawer" id="menuPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
       <div class="drawer-top"><div><p class="drawer-kicker">Kapehanap</p><h2 id="drawerTitle">Where to next?</h2></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
-      <nav class="drawer-links" aria-label="Main menu"><a href="#cafes">Find a café</a><a href="#map">Explore the map</a><a href="#corrections">Suggest a correction</a></nav>
+      <nav class="drawer-links" aria-label="Main menu"><a href={homeHref('#cafes')}>Find a café</a><a href={homeHref('#map')}>Explore the map</a><a href={homeHref('#corrections')}>Suggest a correction</a></nav>
       <div class="drawer-note"><strong>A clearer way to find your next cup.</strong><p>Browse cafés around Tagum with addresses and location details kept in focus.</p></div>
     </aside>
   </div>
+
+<script>
+  // The home page owns richer search and map behavior. On inner routes this
+  // keeps the shared menu and filter drawers usable with keyboard and pointer.
+  if (window.location.pathname !== '/') {
+    const menuButton = document.getElementById('menuButton');
+    const filterButton = document.getElementById('filterButton');
+    const menuBackdrop = document.getElementById('drawerBackdrop');
+    const filterBackdrop = document.getElementById('filterBackdrop');
+    const menuPanel = document.getElementById('menuPanel');
+    const filterPanel = document.getElementById('filterPanel');
+    const menuClose = document.getElementById('drawerClose');
+    const filterClose = document.getElementById('filterClose');
+
+    const open = (backdrop, panel, opener, closeButton, otherBackdrop, otherOpener) => {
+      otherBackdrop.classList.remove('is-open');
+      otherBackdrop.setAttribute('aria-hidden', 'true');
+      otherOpener.setAttribute('aria-expanded', 'false');
+      otherOpener.setAttribute('aria-label', otherOpener === menuButton ? 'Open menu' : 'Open filters');
+      opener.setAttribute('aria-expanded', 'true');
+      opener.setAttribute('aria-label', opener === menuButton ? 'Close menu' : 'Close filters');
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('drawer-open');
+      closeButton.focus();
+    };
+
+    const close = (backdrop, opener) => {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      opener.setAttribute('aria-expanded', 'false');
+      opener.setAttribute('aria-label', opener === menuButton ? 'Open menu' : 'Open filters');
+      document.body.classList.remove('drawer-open');
+      opener.focus();
+    };
+
+    menuButton?.addEventListener('click', () => open(menuBackdrop, menuPanel, menuButton, menuClose, filterBackdrop, filterButton));
+    filterButton?.addEventListener('click', () => open(filterBackdrop, filterPanel, filterButton, filterClose, menuBackdrop, menuButton));
+    menuClose?.addEventListener('click', () => close(menuBackdrop, menuButton));
+    filterClose?.addEventListener('click', () => close(filterBackdrop, filterButton));
+    menuBackdrop?.addEventListener('click', (event) => { if (event.target === menuBackdrop) close(menuBackdrop, menuButton); });
+    filterBackdrop?.addEventListener('click', (event) => { if (event.target === filterBackdrop) close(filterBackdrop, filterButton); });
+    menuPanel?.addEventListener('click', (event) => { if (event.target.closest('a')) close(menuBackdrop, menuButton); });
+
+    document.addEventListener('keydown', (event) => {
+      const backdrop = menuBackdrop?.classList.contains('is-open') ? menuBackdrop : filterBackdrop?.classList.contains('is-open') ? filterBackdrop : null;
+      if (!backdrop) return;
+      const panel = backdrop === menuBackdrop ? menuPanel : filterPanel;
+      const opener = backdrop === menuBackdrop ? menuButton : filterButton;
+      if (event.key === 'Escape') close(backdrop, opener);
+      if (event.key === 'Tab') {
+        const focusable = [...panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), summary')].filter((item) => item.getClientRects().length);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+  }
+</script>
   <div class="drawer-backdrop" id="filterBackdrop" aria-hidden="true">
     <aside class="site-drawer filter-drawer" id="filterPanel" role="dialog" aria-modal="true" aria-labelledby="filterTitle" tabindex="-1">
       <form class="filter-form" action="https://kapehanap.com/directory/" method="get">
@@ -48,3 +112,69 @@
       </form>
     </aside>
   </div>
+
+<style is:global>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .site-header { position: fixed; top: 10px; left: 50%; z-index: 20; width: var(--site-header-width); height: 60px; margin: 0; padding: 0 clamp(14px,2.2vw,28px); display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,360px) minmax(0,1fr); align-items: center; gap: 22px; transform: translateX(-50%); background: rgba(255,253,252,.68); border: 1px solid rgba(255,255,255,.8); border-radius: 16px; box-shadow: 0 10px 32px rgba(45,25,31,.12), inset 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter: blur(24px) saturate(175%); backdrop-filter: blur(24px) saturate(175%); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; justify-self: start; color: var(--burgundy); text-decoration: none; }
+  .brand-name { font-size: 22px; line-height: 1; font-weight: 750; letter-spacing: -.055em; }
+  .brand-period { color: var(--coral-hover); }
+  .header-search { position: relative; width: 100%; height: 42px; display: flex; align-items: center; gap: 11px; padding: 0 48px 0 14px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,.76); transition: background .2s ease,border-color .2s ease; }
+  .header-search > svg { width: 17px; flex: 0 0 auto; stroke: var(--burgundy); }
+  .header-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
+  .header-search input::placeholder { color: #81777A; opacity: 1; }
+  .menu-button,.filter-button { display: flex; align-items: center; justify-content: center; height: 42px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--burgundy); cursor: pointer; }
+  .menu-button { width: 42px; justify-self: end; padding: 0; }
+  .menu-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .filter-button { position: absolute; top: 3px; right: 3px; width: 34px; height: 34px; padding: 0; border-color: transparent; background: transparent; }
+  .filter-button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .filter-button:hover,.filter-button[aria-expanded="true"] { border-color: var(--border); background: #FCF6F4; }
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(33,29,31,.28); opacity: 0; visibility: hidden; transition: opacity .28s ease,visibility .28s ease; }
+  .drawer-backdrop.is-open { opacity: 1; visibility: visible; }
+  .site-drawer { position: absolute; inset: 0 0 0 auto; width: min(410px,calc(100vw - 22px)); height: 100%; padding: 26px 28px; display: flex; flex-direction: column; border-left: 1px solid rgba(232,225,225,.9); background: var(--cream); box-shadow: -18px 0 48px rgba(33,29,31,.13); transform: translateX(102%); transition: transform .34s cubic-bezier(.2,.8,.2,1); }
+  .drawer-backdrop.is-open .site-drawer { transform: translateX(0); }
+  .drawer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .drawer-kicker { margin: 0 0 5px; color: var(--coral-hover); font-size: 10px; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+  .drawer-top h2 { margin: 0; color: var(--ink); font-size: 20px; letter-spacing: -.04em; }
+  .drawer-close { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--burgundy); cursor: pointer; }
+  .drawer-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .drawer-links { padding: 17px 0; }
+  .drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 15px 4px; border-bottom: 1px solid var(--border); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 620; letter-spacing: -.02em; }
+  .drawer-links a::after { width: 7px; height: 7px; border-top: 1px solid var(--coral-hover); border-right: 1px solid var(--coral-hover); content: ""; transform: rotate(45deg); }
+  .drawer-links a:hover { color: var(--burgundy); }
+  .drawer-note { margin-top: auto; padding: 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); }
+  .drawer-note strong { display: block; margin-bottom: 6px; color: var(--burgundy); font-size: 12px; }
+  .drawer-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+  .filter-drawer { padding: 0; }
+  .filter-form { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+  .filter-drawer .drawer-top { flex: 0 0 auto; padding: 24px 26px 17px; }
+  .filter-drawer .drawer-kicker { text-transform: none; letter-spacing: .01em; }
+  .filter-clear { align-self: flex-end; margin: 10px 26px 0; padding: 5px 0; border: 0; background: none; color: var(--burgundy); font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .filter-search { display: grid; gap: 7px; margin: 13px 26px 0; color: var(--ink); font-size: 12px; font-weight: 650; }
+  .filter-search input { height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--white); color: var(--ink); font-size: 12px; }
+  .filter-section { min-width: 0; margin: 17px 26px 0; padding: 0; border: 0; }
+  .filter-section legend { margin-bottom: 10px; color: var(--ink); font-size: 13px; font-weight: 720; }
+  .filter-sort { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+  .filter-sort label { position: relative; }
+  .filter-sort input,.filter-options input,.featured-filter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .filter-sort span { min-height: 37px; display: grid; place-items: center; padding: 0 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--white); color: #51484A; font-size: 11px; cursor: pointer; }
+  .filter-sort input:checked + span { border-color: var(--burgundy); background: #F6EDEF; color: var(--burgundy-deep); font-weight: 700; }
+  .filter-sort input:focus-visible + span,.filter-options input:focus-visible + span,.featured-filter input:focus-visible + span { outline: 3px solid rgba(234,99,79,.65); outline-offset: 2px; }
+  .filter-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .filter-options label,.featured-filter { position: relative; display: flex; align-items: center; gap: 8px; color: #51484A; font-size: 12px; line-height: 1.4; cursor: pointer; }
+  .filter-options label span,.featured-filter span { display: flex; align-items: center; }
+  .filter-options span::before,.featured-filter span::before { width: 16px; height: 16px; flex: 0 0 16px; display: inline-grid; place-items: center; margin: 0 7px 0 0; border: 1px solid #B9ACAF; border-radius: 4px; background: var(--white); content: ""; }
+  .filter-options input:checked + span::before,.featured-filter input:checked + span::before { border-color: var(--burgundy); background: var(--burgundy); box-shadow: inset 0 0 0 3px var(--white); }
+  .filter-more { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding-bottom: 15px; }
+  .filter-more summary { margin: 16px 26px 0; color: var(--burgundy); font-size: 12px; font-weight: 700; text-underline-offset: 3px; cursor: pointer; }
+  .filter-more[open] summary { margin-bottom: 5px; }
+  .filter-more .filter-section { margin-top: 15px; }
+  .featured-filter { flex: 0 0 auto; margin: 0; padding: 15px 26px; border-top: 1px solid var(--border); background: var(--white); }
+  .filter-actions { flex: 0 0 auto; padding: 12px 26px 20px; background: var(--white); }
+  .filter-actions button { width: 100%; min-height: 44px; border: 0; border-radius: 7px; background: var(--coral); color: var(--burgundy-deep); font-size: 13px; font-weight: 750; cursor: pointer; }
+  .filter-actions button:hover { background: var(--coral-hover); color: var(--white); }
+  body.drawer-open { overflow: hidden; }
+  @media (max-width: 900px) { .site-header { padding-inline: 14px; grid-template-columns: minmax(0,1fr) minmax(180px,320px) minmax(0,1fr); gap: 12px; } }
+  @media (max-width: 650px) { .site-header { grid-template-columns: minmax(0,1fr) minmax(100px,220px) 40px; gap: 8px; padding-inline: 10px; } .brand { gap: 8px; } .brand-name { font-size: 15px; } }
+  @media (max-width: 420px) { .site-header { grid-template-columns: max-content minmax(72px,1fr) 40px; gap: 7px; padding-inline: 8px; } .header-search { gap: 7px; padding-left: 9px; padding-right: 42px; } .header-search input { font-size: 12px; } .menu-button { width: 40px; height: 40px; } .filter-drawer .drawer-top { padding-inline: 20px; } .filter-clear,.filter-search,.filter-more summary { margin-inline: 20px; } .filter-section { margin-inline: 20px; } .featured-filter { padding-inline: 20px; } .filter-actions { padding-inline: 20px; } }
+</style>

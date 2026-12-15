@@ -1,3 +1,9 @@
+---
+const {
+	title = 'Kapehanap — Find your next coffee stop',
+	description = 'Find your next coffee stop in Tagum City. Search cafés by name, street, or neighborhood, and check the address before you go.',
+} = Astro.props;
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,12 +12,12 @@
 		<meta name="theme-color" content="#F8F7F5" />
 		<meta
 			name="description"
-			content="Find your next coffee stop in Tagum City. Search cafés by name, street, or neighborhood, and check the address before you go."
+			content={description}
 		/>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Kapehanap — Find your next coffee stop</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		<a class="skip-link" href="#top">Skip to café discovery</a>
@@ -21,6 +27,11 @@
 
 <style is:global>
 	:root {
+		--site-container-max-width: 1280px;
+		--site-container-gutter: 64px;
+		--site-container-width: min(var(--site-container-max-width), calc(100% - var(--site-container-gutter)));
+		--site-header-max-width: 900px;
+		--site-header-width: min(var(--site-header-max-width), calc(100% - var(--site-container-gutter)));
 		--cream: #F8F7F5;
 		--white: #FFFFFF;
 		--burgundy: #68263B;
@@ -56,5 +67,8 @@
 		color: var(--white);
 	}
 	.skip-link:focus { transform: translateY(0); }
+	@media (max-width: 900px) { :root { --site-container-gutter: 36px; } }
+	@media (max-width: 650px) { :root { --site-container-gutter: 28px; } }
+	@media (max-width: 420px) { :root { --site-container-gutter: 20px; } }
 	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>

@@ -242,7 +242,7 @@ import Layout from '../layouts/Layout.astro';
       top: 10px;
       left: 50%;
       z-index: 20;
-      width: min(1080px, calc(100% - 64px));
+      width: var(--site-header-width);
       height: 60px;
       margin: 0;
       padding: 0 clamp(14px, 2.2vw, 28px);
@@ -317,7 +317,7 @@ import Layout from '../layouts/Layout.astro';
     .filter-actions button { width: 100%; min-height: 44px; border: 0; border-radius: 7px; background: var(--coral); color: var(--burgundy-deep); font-size: 13px; font-weight: 750; cursor: pointer; }
     .filter-actions button:hover { background: var(--coral-hover); color: var(--white); }
     body.drawer-open { overflow: hidden; }
-    main { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+    main { width: var(--site-container-width); margin: 0 auto; }
     .hero { position: relative; left: 50%; width: min(1980px, calc(100vw - 64px)); height: 100svh; margin: -90px 0 34px; transform: translateX(-50%); background: var(--cream); }
     .hero-content { position: absolute; z-index: 5; inset: 0 auto 0 0; width: 40%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(30px, 4vw, 78px) clamp(92px, 7vw, 138px) clamp(30px, 4vw, 78px) clamp(30px, 4vw, 78px); background: var(--cream); }
     .hero-content::after { content: ""; position: absolute; top: 0; right: -12px; width: 12px; height: 100%; box-shadow: inset 8px 0 8px -8px rgba(0, 0, 0, 0.25); pointer-events: none; }
@@ -443,7 +443,8 @@ import Layout from '../layouts/Layout.astro';
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     :focus-visible { outline: 3px solid rgba(234,99,79,.65); outline-offset: 3px; }
     @media (max-width: 900px) {
-      .site-header, main { width: calc(100% - 36px); }
+      .site-header { width: var(--site-header-width); }
+      main { width: var(--site-container-width); }
       .site-header { padding-inline: 14px; grid-template-columns: minmax(0,1fr) minmax(180px,320px) minmax(0,1fr); gap: 12px; }
       .hero { width: calc(100vw - 36px); }
       .hero-content { padding-right: 88px; padding-left: 30px; }
@@ -452,7 +453,8 @@ import Layout from '../layouts/Layout.astro';
       .cafe-row { min-height: 165px; }
     }
     @media (max-width: 650px) {
-      .site-header, main { width: calc(100% - 28px); }
+      .site-header { width: var(--site-header-width); }
+      main { width: var(--site-container-width); }
       .site-header { grid-template-columns: minmax(0,1fr) minmax(100px,220px) 40px; gap: 8px; padding-inline: 10px; }
       .brand { gap: 8px; }
       .brand-mark { width: 28px; height: 28px; }
@@ -501,7 +503,7 @@ import Layout from '../layouts/Layout.astro';
       .directory-cta { margin-bottom: 62px; }
     }
     @media (max-width: 420px) {
-      .site-header { width: calc(100% - 20px); grid-template-columns: max-content minmax(72px,1fr) 40px; gap: 7px; padding-inline: 8px; }
+      .site-header { width: var(--site-header-width); grid-template-columns: max-content minmax(72px,1fr) 40px; gap: 7px; padding-inline: 8px; }
       .header-search { max-width: 100%; justify-self: stretch; gap: 7px; padding-left: 9px; padding-right: 42px; }
       .header-search input { font-size: 12px; }
       .menu-button { width: 40px; height: 40px; }
